@@ -1,4 +1,5 @@
 # Binaries
+brew 'gh'
 brew 'git'
 brew 'mas' # Mac App Store manager
 
