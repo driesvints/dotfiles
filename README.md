@@ -74,6 +74,16 @@ git config --file ~/.gitconfig.local user.signingkey "ssh-ed25519 YOUR_PUBLIC_SI
 
 SSH configuration contains general defaults and the 1Password agent socket path. Private keys, passwords, and tokens are not stored in this repository. On a new Mac, enable the SSH agent and Git signing integration in 1Password; restore keys through 1Password or another secure method.
 
+### MCP servers
+
+The MCP servers in [`ai/mcp.json`](./ai/mcp.json) are added globally to Claude Code (`~/.claude.json`), Codex (`~/.codex/config.toml`) and Amp (`~/.config/amp/settings.json`) by `fresh.sh`. Other servers and settings in those files are kept. You can also install them independently:
+
+```sh
+./install-mcp-servers.sh
+```
+
+These are remote servers that sign in with OAuth, so no tokens are stored in this repository. Sign in once per agent: through `/mcp` in Claude Code, with `codex mcp login <server>` for Codex, while Amp opens the browser itself the first time.
+
 ### Cleaning your old Mac (optionally)
 
 After you've set up your new Mac you may want to wipe and clean install your old Mac. Follow [this article](https://support.apple.com/guide/mac-help/erase-and-reinstall-macos-mh27903/mac) to do that. Remember to [backup your data](#backup-your-data) first!

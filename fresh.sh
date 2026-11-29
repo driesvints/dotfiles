@@ -35,6 +35,9 @@ ln -s "$HOME/.dotfiles/ai/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 # Install the versioned Git and SSH configuration.
 "$HOME/.dotfiles/install-configs.sh"
 
+# Add the MCP servers to Claude Code, Codex and Amp.
+"$HOME/.dotfiles/install-mcp-servers.sh"
+
 # Update Homebrew recipes
 brew update
 
