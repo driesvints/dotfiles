@@ -27,10 +27,17 @@ fi
 rm -rf "$HOME/.zshrc"
 ln -sw "$HOME/.dotfiles/.zshrc" "$HOME/.zshrc"
 
-# Removes the global CLAUDE.md from $HOME (if it exists) and symlinks the one from the .dotfiles
-mkdir -p "$HOME/.claude"
-rm -rf "$HOME/.claude/CLAUDE.md"
-ln -s "$HOME/.dotfiles/ai/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+# Removes the global agent instructions from $HOME (if they exist) and symlinks the AGENTS.md from the .dotfiles for every agent
+AGENT_INSTRUCTION_FILES=(
+  "$HOME/.claude/CLAUDE.md"     # Claude
+  "$HOME/.codex/AGENTS.md"      # Codex
+  "$HOME/.config/amp/AGENTS.md" # Amp
+)
+for agent_instruction_file in "${AGENT_INSTRUCTION_FILES[@]}"; do
+  mkdir -p "$(dirname "$agent_instruction_file")"
+  rm -rf "$agent_instruction_file"
+  ln -s "$HOME/.dotfiles/ai/AGENTS.md" "$agent_instruction_file"
+done
 
 # Install the versioned Git and SSH configuration.
 "$HOME/.dotfiles/install-configs.sh"
