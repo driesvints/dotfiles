@@ -64,13 +64,14 @@ The `.gitconfig` and `ssh/config` files are versioned here. `fresh.sh` links the
 
 The installer preserves existing configuration in adjacent `.before-dotfiles.*` files. Re-running it leaves correct links alone. Git and SSH configuration is managed directly by these links.
 
-Personal Git identity (name, email, and public SSH signing key) lives only in `~/.gitconfig.local`, which is optionally included and never tracked here. On a new Mac, configure it locally:
+Personal Git identity (name and email) lives only in `~/.gitconfig.local`, which is optionally included and never tracked here. On a new Mac, configure it locally:
 
 ```sh
 git config --file ~/.gitconfig.local user.name "Your Name"
 git config --file ~/.gitconfig.local user.email "you@example.com"
-git config --file ~/.gitconfig.local user.signingkey "ssh-ed25519 YOUR_PUBLIC_SIGNING_KEY"
 ```
+
+Commits are signed with the first key in the 1Password SSH agent, which Git looks up on every commit. To sign with another key, set `user.signingkey` in `~/.gitconfig.local`.
 
 SSH configuration contains general defaults and the 1Password agent socket path. Private keys, passwords, and tokens are not stored in this repository. On a new Mac, enable the SSH agent and Git signing integration in 1Password; restore keys through 1Password or another secure method.
 

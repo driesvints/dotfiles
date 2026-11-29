@@ -17,5 +17,6 @@
 	defaultBranch = main
 [gpg "ssh"]
 	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+	defaultKeyCommand = sh -c 'echo key::$(SSH_AUTH_SOCK=\"$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock\" ssh-add -L | head -n 1)'
 [include]
 	path = ~/.gitconfig.local

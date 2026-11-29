@@ -50,7 +50,7 @@ local_git_config="$config_home/.gitconfig.local"
 if [[ ! -e "$local_git_config" ]]; then
     (umask 077; touch "$local_git_config")
 fi
-for identity_key in user.name user.email user.signingkey; do
+for identity_key in user.name user.email; do
     if ! git config --file "$local_git_config" --get "$identity_key" >/dev/null; then
         printf 'Configure your local Git identity: git config --file "%s" %s "VALUE"\n' "$local_git_config" "$identity_key"
     fi
