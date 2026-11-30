@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Prepare Linux shell tooling, not the Mac configured by fresh.sh or Brewfile.
+# Never install the personal dotfiles into the orb's home directory.
+SECONDS=0
+echo "Checking shell development tools..."
+missing_packages=()
+for tool in git zsh shellcheck; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        missing_packages+=("$tool")
+    fi
+done
+
+if (( ${#missing_packages[@]} )); then
+    printf 'Installing missing packages: %s\n' "${missing_packages[*]}"
+    sudo -n apt-get update
+    sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${missing_packages[@]}"
+else
+    echo "All shell development tools are already installed."
+fi
+
+echo "Shell development tools ready (${SECONDS}s)."

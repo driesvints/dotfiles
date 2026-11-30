@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tools persist in the snapshot; this repository has no services or authentication
+# to restore. Leave the orb's shell, Git, and SSH configuration untouched.
+echo "Dotfiles orb ready; no services to resume."
