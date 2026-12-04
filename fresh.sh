@@ -1,4 +1,5 @@
 #!/bin/bash
+set -eu
 
 echo "Setting up your Mac..."
 
@@ -13,26 +14,14 @@ fi
 
 # Check for Oh My Zsh and install if we don't have it
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
-  /bin/sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/HEAD/tools/install.sh)"
+  RUNZSH=no /bin/sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/HEAD/tools/install.sh)"
 fi
 
 # Removes .zshrc from $HOME (if it exists) and symlinks the .zshrc file from the .dotfiles
 rm -rf "$HOME/.zshrc"
 ln -sw "$HOME/.dotfiles/.zshrc" "$HOME/.zshrc"
 
-# Removes the global agent instructions from $HOME (if they exist) and symlinks the AGENTS.md from the .dotfiles for every agent
-AGENT_INSTRUCTION_FILES=(
-  "$HOME/.claude/CLAUDE.md"     # Claude
-  "$HOME/.codex/AGENTS.md"      # Codex
-  "$HOME/.config/amp/AGENTS.md" # Amp
-)
-for agent_instruction_file in "${AGENT_INSTRUCTION_FILES[@]}"; do
-  mkdir -p "$(dirname "$agent_instruction_file")"
-  rm -rf "$agent_instruction_file"
-  ln -s "$HOME/.dotfiles/ai/AGENTS.md" "$agent_instruction_file"
-done
-
-# Install the versioned Git and SSH configuration.
+# Install Git, SSH and shared agent instructions, preserving existing files.
 "$HOME/.dotfiles/install-configs.sh"
 
 # Update Homebrew recipes

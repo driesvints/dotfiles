@@ -45,6 +45,13 @@ link_config "$dotfiles_dir/.gitconfig" "$config_home/.gitconfig"
 link_config "$dotfiles_dir/ssh/config" "$config_home/.ssh/config"
 chmod 600 "$config_home/.ssh/config"
 
+# Share instructions with local fallback agents without discarding their files.
+for instruction_path in .claude/CLAUDE.md .codex/AGENTS.md .config/amp/AGENTS.md; do
+    instruction_target="$config_home/$instruction_path"
+    mkdir -p "$(dirname "$instruction_target")"
+    link_config "$dotfiles_dir/ai/AGENTS.md" "$instruction_target"
+done
+
 # Keep personal identity outside the repository and preserve existing overrides.
 local_git_config="$config_home/.gitconfig.local"
 if [[ ! -e "$local_git_config" ]]; then

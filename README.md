@@ -26,7 +26,15 @@ If you're migrating from an existing Mac, you should first make sure to backup a
 After backing up your old Mac you may now follow these install instructions to setup a new one.
 
 1. Update macOS to the latest version through system preferences
-2. Clone this repo to `~/.dotfiles` with:
+2. Install the Xcode Command Line Tools if needed:
+
+    ```zsh
+    xcode-select --install
+    ```
+
+    Wait for the installation to finish before continuing. If the tools are already installed, skip this step.
+
+3. Clone this repo to `~/.dotfiles` with:
 
     ```zsh
     git clone https://github.com/driesvints/dotfiles.git ~/.dotfiles
@@ -34,27 +42,27 @@ After backing up your old Mac you may now follow these install instructions to s
 
     This uses HTTPS, so no SSH key is needed yet. `fresh.sh` switches the remote to SSH afterwards.
 
-3. Run the installation with:
+4. Run the installation with:
 
     ```zsh
     cd ~/.dotfiles && ./fresh.sh
     ```
 
-4. Setup an SSH key by using one of the two following methods  
-   4.1. If you use 1Password (installed by `fresh.sh`), sign in, turn on the 1Password [SSH agent](https://developer.1password.com/docs/ssh/get-started/#step-3-turn-on-the-1password-ssh-agent) and sync your SSH keys locally.  
-   4.2. Otherwise [generate a new public and private SSH key](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) by running:
+5. Setup an SSH key by using one of the two following methods\
+   5.1. If you use 1Password (installed by `fresh.sh`), sign in, turn on the 1Password [SSH agent](https://developer.1password.com/docs/ssh/get-started/#step-3-turn-on-the-1password-ssh-agent) and sync your SSH keys locally.\
+   5.2. Otherwise [generate a new public and private SSH key](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) by running:
 
    ```zsh
    curl https://raw.githubusercontent.com/driesvints/dotfiles/HEAD/ssh.sh | sh -s "<your-email-address>"
    ```
 
-5. Restart your computer to finalize the process
+6. Restart your computer to finalize the process
 
-Local development runs in online Orbs by [Amp Code](https://ampcode.com). These dotfiles install desktop apps, Git, and settings tools; they do not install PHP, Node, databases, or local project setup scripts.
+Development normally runs in online Orbs by [Amp Code](https://ampcode.com), with Claude Code and Codex used locally as fallbacks. These dotfiles install desktop apps, Git, and settings tools; they do not install PHP, Node, databases, or local project setup scripts.
 
 Your Mac is now ready to use!
 
-> 💡 You can use a different location than `~/.dotfiles` if you want. Make sure you also update the references in the [`.zshrc`](./.zshrc#L2) and [`fresh.sh`](./fresh.sh#L21) files.
+> 💡 You can use a different location than `~/.dotfiles` if you want. Make sure you also update the references in the [`.zshrc`](./.zshrc) and [`fresh.sh`](./fresh.sh) files.
 
 ### Git and SSH configuration
 
@@ -75,6 +83,12 @@ git config --file ~/.gitconfig.local user.signingkey "ssh-ed25519 YOUR_PUBLIC_SI
 ```
 
 SSH configuration contains general defaults and the 1Password agent socket path. Private keys, passwords, and tokens are not stored in this repository. On a new Mac, enable the SSH agent and Git signing integration in 1Password; restore keys through 1Password or another secure method.
+
+### Local agent instructions
+
+`install-configs.sh` also links `ai/AGENTS.md` to Claude Code, Codex and the local Amp CLI, preserving existing files in `.before-dotfiles.*` backups. Run it after pulling these changes to migrate existing links without repeating the full Mac setup. The old `ai/CLAUDE.md` path remains available for existing symlinks.
+
+These local files do not configure online Amp Orbs. Manage personal Orb instructions in Amp Settings.
 
 ### Cleaning your old Mac (optionally)
 
