@@ -22,5 +22,6 @@ cask 'tunnelbear'
 cask 'tuple'
 
 # Mac App Store
+mas 'HomeWizard Energy', id: 1492427207
 mas 'MyWoosh', id: 1498889644
 mas 'Speedtest', id: 1153157709
